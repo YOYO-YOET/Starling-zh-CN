@@ -1,6 +1,8 @@
 # Starling 简体中文汉化
 
-**这是独立的非官方 Android 简体中文本地化项目，基于 [Starling](https://github.com/starling-client/starling) 和 [Sunrise](https://github.com/sunrise-org/sunrise)。** 不冒充上游，不包含 Minecraft 游戏文件，不改变登录验证、游戏逻辑或服务协议。
+**Starling CN** 是面向 Android 玩家制作的 Minecraft Java 版启动器中文移植版。你可以用中文创建游戏实例、调整画面与性能设置、浏览模组和光影，也能管理游戏文件与角色皮肤。新建实例默认使用中文，已有实例保留原先的语言设置。
+
+本项目基于 [Starling](https://github.com/starling-client/starling) 和 [Sunrise](https://github.com/sunrise-org/sunrise)，由社区独立维护，属于非官方版本。安装包不含 Minecraft 游戏文件，沿用上游的登录验证、游戏逻辑和服务协议。
 
 ## 重新汉化：Android 启动器中文测试版
 
