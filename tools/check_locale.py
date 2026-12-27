@@ -46,7 +46,7 @@ def main():
                 print(f"  {title}: {key}")
             if len(keys) > 30:
                 print(f"  ……另有 {len(keys) - 30} 项")
-        if mismatch:
+        if missing or extra or mismatch:
             failed = True
     return 1 if failed else 0
 
