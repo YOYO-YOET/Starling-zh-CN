@@ -101,7 +101,9 @@ jobs:
         run: |
           python3 packaging/android/build_apk.py --abi "$ABI" --profile "$PROFILE" $VARIANT
           mkdir -p ../dist
-          cp target/android/starling-preview-arm64-v8a.apk ../dist/starling-zh-cn-preview-arm64-v8a.apk
+          APK="$(find target/android -maxdepth 1 -type f -name 'starling-preview-*-arm64-v8a.apk' -print -quit)"
+          test -n "$APK" || { echo "No ARM64 preview APK was produced"; ls -lah target/android; exit 1; }
+          cp "$APK" ../dist/starling-zh-cn-preview-arm64-v8a.apk
           sha256sum ../dist/*.apk | tee ../dist/SHA256SUMS.txt
 
       - name: Upload APK build artifact
