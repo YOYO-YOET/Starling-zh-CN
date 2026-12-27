@@ -1,7 +1,16 @@
-name: Build Starling zh-CN (verification only)
+name: Build Starling zh-CN test APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "patches/**"
+      - "fonts/**"
+      - "locales/game/**"
+      - "locales/android/**"
+      - "tools/apply*.py"
+      - ".github/workflows/build-apk.yml"
 
 permissions:
   contents: read
@@ -80,8 +89,16 @@ jobs:
           mkdir -p ../dist
           APK="$(find target/android -maxdepth 1 -type f -name 'starling-preview-*-arm64-v8a.apk' -print -quit)"
           test -n "$APK" || { echo "No ARM64 preview APK was produced"; ls -lah target/android; exit 1; }
-          cp "$APK" ../dist/starling-zh-cn-preview-arm64-v8a.apk
-          sha256sum ../dist/*.apk | tee ../dist/SHA256SUMS.txt
+          cp "$APK" ../dist/Starling-ZhCN-v0.9.3-arm64-test.apk
+          cd ../dist
+          sha256sum *.apk | tee SHA256SUMS.txt
 
-      - name: Note
-        run: echo "Compilation check only. APK publication is not enabled until distribution terms are satisfied."
+      - name: Upload test build (not a public release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Starling-ZhCN-v0.9.3-arm64-test
+          path: |
+            dist/Starling-ZhCN-v0.9.3-arm64-test.apk
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7

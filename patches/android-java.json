@@ -61,6 +61,10 @@
     [
       ".setNegativeButton(\"Cancel\", null)",
       ".setNegativeButton(R.string.locale_cancel, null)"
+    ],
+    [
+      "String name = id.endsWith(\".dev\") ? \"StarlingDev\"\n                : id.endsWith(\".preview\") ? \"StarlingPreview\" : \"Starling\";",
+      "String name = id.startsWith(\"com.yoyo.yoet.starlingzhcn\") ? \"StarlingZhCN\"\n                : id.endsWith(\".dev\") ? \"StarlingDev\"\n                : id.endsWith(\".preview\") ? \"StarlingPreview\" : \"Starling\";"
     ]
   ],
   "SunriseImport.java": [

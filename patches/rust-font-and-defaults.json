@@ -1,0 +1,80 @@
+{
+  "crates/sunrise-client/src/android_control_theme.rs": [
+    [
+      "use ab_glyph::{Font as _, FontRef, PxScale, ScaleFont as _};",
+      "use ab_glyph::{Font as _, FontArc, FontVec, PxScale, ScaleFont as _};"
+    ],
+    [
+      "struct Fonts {\n    faces: [FontRef<'static>; 4],\n}\nimpl Fonts {\n    fn load() -> Self {\n        let f = |b: &'static [u8]| FontRef::try_from_slice(b).expect(\"bundled font\");\n        Self {\n            faces: [\n                f(sunrise_theme::fonts::GEIST_REGULAR),\n                f(sunrise_theme::fonts::GEIST_MEDIUM),\n                f(sunrise_theme::fonts::GEIST_SEMIBOLD),\n                f(sunrise_theme::fonts::GEIST_MONO),\n            ],\n        }\n    }\n    fn face(&self, f: Face) -> &FontRef<'static> {\n        &self.faces[f as usize]\n    }\n    /// The ab_glyph scale for an em size in pixels.\n    fn scale(&self, f: Face, px: f32) -> PxScale {\n        let font = self.face(f);\n        let upem = font.units_per_em().unwrap_or(1000.0);\n        PxScale::from(px * font.height_unscaled() / upem)\n    }\n}\n",
+      "struct Fonts {\n    faces: [FontArc; 4],\n    // This small, licensed subset covers all fixed Simplified Chinese launcher UI strings.\n    cjk: FontArc,\n}\n\n/// The system face is loaded lazily only for a CJK character outside our built-in subset\n/// (for example a player's custom profile name). The subset remains usable without it.\nfn system_cjk() -> Option<&'static FontArc> {\n    static FONT: std::sync::OnceLock<Option<FontArc>> = std::sync::OnceLock::new();\n    FONT.get_or_init(|| {\n        if !cfg!(target_os = \"android\") {\n            return None;\n        }\n        for (path, index) in [\n            (\"/system/fonts/NotoSansCJK-Regular.ttc\", 2),\n            (\"/system/fonts/NotoSansCJKsc-Regular.otf\", 0),\n            (\"/product/fonts/NotoSansCJK-Regular.ttc\", 2),\n            (\"/system/fonts/NotoSansSC-Regular.otf\", 0),\n        ] {\n            if let Ok(data) = std::fs::read(path) {\n                if let Ok(font) = FontVec::try_from_vec_and_index(data, index) {\n                    if font.glyph_id('汉').0 != 0 && font.glyph_id('体').0 != 0 {\n                        return Some(FontArc::new(font));\n                    }\n                }\n            }\n        }\n        None\n    }).as_ref()\n}\n\nimpl Fonts {\n    fn load() -> Self {\n        let f = |b: &'static [u8]| FontArc::try_from_slice(b).expect(\"bundled font\");\n        Self {\n            faces: [\n                f(sunrise_theme::fonts::GEIST_REGULAR),\n                f(sunrise_theme::fonts::GEIST_MEDIUM),\n                f(sunrise_theme::fonts::GEIST_SEMIBOLD),\n                f(sunrise_theme::fonts::GEIST_MONO),\n            ],\n            cjk: f(include_bytes!(\"../assets/starling_zh_cn_ui.otf\")),\n        }\n    }\n    fn face(&self, f: Face) -> &FontArc {\n        &self.faces[f as usize]\n    }\n    fn source(&self, face: Face, ch: char) -> u8 {\n        if self.face(face).glyph_id(ch).0 != 0 {\n            0\n        } else if self.cjk.glyph_id(ch).0 != 0 {\n            1\n        } else if !ch.is_ascii() && system_cjk().is_some_and(|f| f.glyph_id(ch).0 != 0) {\n            2\n        } else {\n            0\n        }\n    }\n    fn selected(&self, face: Face, source: u8) -> &FontArc {\n        match source {\n            1 => &self.cjk,\n            2 => match system_cjk() { Some(font) => font, None => &self.cjk },\n            _ => self.face(face),\n        }\n    }\n    /// The ab_glyph scale for an em size in pixels.\n    fn scale_for(font: &FontArc, px: f32) -> PxScale {\n        let upem = font.units_per_em().unwrap_or(1000.0);\n        PxScale::from(px * font.height_unscaled() / upem)\n    }\n    fn metrics(&self, face: Face, previous: Option<char>, ch: char, px: f32)\n        -> (u8, ab_glyph::GlyphId, f32, f32)\n    {\n        let source = self.source(face, ch);\n        let font = self.selected(face, source);\n        let id = font.glyph_id(ch);\n        let scaled = font.as_scaled(Self::scale_for(font, px));\n        let kern = previous.filter(|&p| self.source(face, p) == source)\n            .map_or(0.0, |p| scaled.kern(font.glyph_id(p), id));\n        (source, id, scaled.h_advance(id), kern)\n    }\n}\n\n"
+    ],
+    [
+      "Glyph(Face, u16, u16),",
+      "Glyph(Face, u8, u16, u16),"
+    ],
+    [
+      "fn glyph(&mut self, atlas: &HudAtlas, face: Face, id: ab_glyph::GlyphId, px: f32) -> Cached {",
+      "fn glyph(&mut self, atlas: &HudAtlas, face: Face, source: u8, id: ab_glyph::GlyphId, px: f32) -> Cached {"
+    ],
+    [
+      "Key::Glyph(face, id.0, size)",
+      "Key::Glyph(face, source, id.0, size)"
+    ],
+    [
+      "let scale = self.fonts.scale(face, f32::from(size) / 4.0);\n        let glyph = id.with_scale_and_position(scale, ab_glyph::point(0.0, 0.0));\n        let made = match self.fonts.face(face).outline_glyph(glyph) {",
+      "let font = self.fonts.selected(face, source);\n        let scale = Fonts::scale_for(font, f32::from(size) / 4.0);\n        let glyph = id.with_scale_and_position(scale, ab_glyph::point(0.0, 0.0));\n        let made = match font.outline_glyph(glyph) {"
+    ],
+    [
+      "            let font = cache.fonts.face(face);\n            let scaled = font.as_scaled(cache.fonts.scale(face, px));\n            let mut total = 0.0;\n            let mut prev = None;\n            for ch in text.chars() {\n                let id = font.glyph_id(ch);\n                if let Some(p) = prev {\n                    total += scaled.kern(p, id);\n                }\n                total += scaled.h_advance(id);\n                prev = Some(id);\n            }\n            if total <= max_px {\n                return text.to_owned();\n            }\n            crate::android_control_text::fit(text, max_px, |previous, ch| {\n                let id = font.glyph_id(ch);\n                previous.map_or(0.0, |p| scaled.kern(font.glyph_id(p), id)) + scaled.h_advance(id)\n            })",
+      "            let mut total = 0.0;\n            let mut prev = None;\n            for ch in text.chars() {\n                let (_, _, advance, kern) = cache.fonts.metrics(face, prev, ch, px);\n                total += advance + kern;\n                prev = Some(ch);\n            }\n            if total <= max_px {\n                return text.to_owned();\n            }\n            crate::android_control_text::fit(text, max_px, |previous, ch| {\n                let (_, _, advance, kern) = cache.fonts.metrics(face, previous, ch, px);\n                advance + kern\n            })"
+    ],
+    [
+      "            let font = c.fonts.face(face);\n            let scaled = font.as_scaled(c.fonts.scale(face, px));\n            let mut w = 0.0;\n            let mut prev = None;\n            for ch in text.chars() {\n                let id = font.glyph_id(ch);\n                if let Some(p) = prev {\n                    w += scaled.kern(p, id);\n                }\n                w += scaled.h_advance(id);\n                prev = Some(id);\n            }\n            w / self.density",
+      "            let mut w = 0.0;\n            let mut prev = None;\n            for ch in text.chars() {\n                let (_, _, advance, kern) = c.fonts.metrics(face, prev, ch, px);\n                w += advance + kern;\n                prev = Some(ch);\n            }\n            w / self.density"
+    ],
+    [
+      "            let scale = c.fonts.scale(face, px);\n            let (ascent, descent) = {\n                let f = c.fonts.face(face).as_scaled(scale);\n                (f.ascent(), f.descent())\n            };\n            let baseline = y0 + ((box_px - (ascent - descent)) / 2.0 + ascent).round();\n            let mut pen = x0;\n            let mut prev = None;\n            for ch in text.chars() {\n                let (id, advance, kern) = {\n                    let font = c.fonts.face(face);\n                    let id = font.glyph_id(ch);\n                    let f = font.as_scaled(scale);\n                    (id, f.h_advance(id), prev.map_or(0.0, |p| f.kern(p, id)))\n                };\n                pen += kern;\n                if real && !ch.is_whitespace() {\n                    let g = c.glyph(atlas, face, id, px);\n                    if let Some(rect) = g.rect {\n                        quads.push(((pen + g.left).round(), baseline + g.top, rect));\n                    }\n                }\n                pen += advance;\n                prev = Some(id);\n            }",
+      "            let mut pen = x0;\n            let mut prev = None;\n            for ch in text.chars() {\n                let (source, id, advance, kern) = c.fonts.metrics(face, prev, ch, px);\n                let baseline = {\n                    let font = c.fonts.selected(face, source);\n                    let scaled = font.as_scaled(Fonts::scale_for(font, px));\n                    let (ascent, descent) = (scaled.ascent(), scaled.descent());\n                    y0 + ((box_px - (ascent - descent)) / 2.0 + ascent).round()\n                };\n                pen += kern;\n                if real && !ch.is_whitespace() {\n                    let g = c.glyph(atlas, face, source, id, px);\n                    if let Some(rect) = g.rect {\n                        quads.push(((pen + g.left).round(), baseline + g.top, rect));\n                    }\n                }\n                pen += advance;\n                prev = Some(ch);\n            }"
+    ],
+    [
+      ".glyph(&atlas, Face::Regular, glyph, 16.0)",
+      ".glyph(&atlas, Face::Regular, 0, glyph, 16.0)"
+    ]
+  ],
+  "crates/sunrise-client-render/src/settings.rs": [
+    [
+      "language: \"en_us\".into(),",
+      "language: if cfg!(target_os = \"android\") { \"zh_cn\" } else { \"en_us\" }.into(),"
+    ]
+  ],
+  "crates/sunrise-level/src/options_file.rs": [
+    [
+      "def(\"lang\", PS, V::Str(\"en_us\".into())),",
+      "def(\"lang\", PS, V::Str(if cfg!(target_os = \"android\") { \"zh_cn\" } else { \"en_us\" }.into())),"
+    ]
+  ],
+  "packaging/android/build_apk.py": [
+    [
+      "APPLICATION_ID = \"io.github.juanluci.starling\"",
+      "APPLICATION_ID = \"com.yoyo.yoet.starlingzhcn\""
+    ],
+    [
+      "LABEL = \"Starling\"",
+      "LABEL = \"Starling 简中（非官方）\""
+    ],
+    [
+      "VARIANTS = {\"dev\": (DEV_SUFFIX, \" Dev\"), \"preview\": (\".preview\", \" Preview\")}",
+      "VARIANTS = {\"dev\": (DEV_SUFFIX, \" 开发版\"), \"preview\": (\".preview\", \" 测试版\")}"
+    ]
+  ],
+  "crates/starling-account/src/lib.rs": [
+    [
+      "pub const CLIENT_ID: &str = \"f2719b6f-5617-4631-b2d7-a21defa191fc\";",
+      "pub const CLIENT_ID: &str = \"\";"
+    ],
+    [
+      "Err(_) => Some(CLIENT_ID.to_owned()),",
+      "Err(_) => option_env!(\"STARLING_ZHCN_MSA_CLIENT_ID\").map(str::trim).filter(|id| !id.is_empty()).map(str::to_owned),"
+    ]
+  ]
+}

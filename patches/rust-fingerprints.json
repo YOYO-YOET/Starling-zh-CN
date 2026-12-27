@@ -1,0 +1,87 @@
+{
+  "crates/sunrise-client/src/ha_launcher/launcher_pages.rs": {
+    "before": "e73de970a3201062ee60e78b215a262118d8f3a2f111c767b32196b73cfb0d0e",
+    "after": "bad2746fbf24fcf6a4139be9a9ed59506bf8a9e6506465379ee3dd9d6ca18546",
+    "occurrences": 437,
+    "entries": 396
+  },
+  "crates/sunrise-client/src/ha_launcher/login.rs": {
+    "before": "7d7e4bc5ad685e5cc7066dd62e7eabfef370a8d0a919274f7cf13fc5af2752b4",
+    "after": "35a5f339b9bf57bd234598ba25d2cbe255190572d083a7b55e496aa70a4e622d",
+    "occurrences": 70,
+    "entries": 64
+  },
+  "crates/sunrise-client/src/ha_launcher/catalog.rs": {
+    "before": "297ec5e11954f599f451ee89cd6eff41b72efc84b5c3f0d084fee67fcfb0b1a3",
+    "after": "15a3d523de005fd0f6d27b24449efdf5cd9235f9e775c162a81e5ca3e2d38427",
+    "occurrences": 116,
+    "entries": 107
+  },
+  "crates/sunrise-client/src/ha_launcher/chooser.rs": {
+    "before": "81b45c4935c7367d4133bc274f745b682dcb30449b21a74925956bf2bd3c0a4f",
+    "after": "dce9932825d1ae11fd35755280db858949417ab02c194057b4d948f8b9f93e68",
+    "occurrences": 59,
+    "entries": 55
+  },
+  "crates/sunrise-client/src/ha_launcher/display_settings.rs": {
+    "before": "b576e9cc7150702cbfa58bf2fdd16e126a597ca31fbf237cd868831315a04dc0",
+    "after": "6e310b40218d17eeaaf899e14d1f6c05d0f0eb2373f2e69b3d55523ade3d263d",
+    "occurrences": 6,
+    "entries": 6
+  },
+  "crates/sunrise-client/src/ha_launcher/wardrobe.rs": {
+    "before": "4f507d42d42eb329fa8e553b673d67712cc865f79038bd17c7066f8636d9ff77",
+    "after": "c02bc42a0b4250d6b381f8dfd92f8a5954e0b5ca068d47b2b2defd254667ceab",
+    "occurrences": 61,
+    "entries": 61
+  },
+  "crates/sunrise-client/src/ha_launcher/launcher.rs": {
+    "before": "bf6a00954c3d1e68f4e1b294f34810524da7da2eb3e549bd08de15dd2dc9e8f5",
+    "after": "ade56cb6d1558ef6b7eb1bc7b7e2e1b70b3fa5f56943a6cb2670d83ac92f45d8",
+    "occurrences": 14,
+    "entries": 14
+  },
+  "crates/sunrise-client/src/ha_launcher/gallery.rs": {
+    "before": "9722e7dadddd8acffa483ee3028d6e4c29e7e47d7cf65195d7650e6becacb68c",
+    "after": "d33950d533c811888258f2d3a5fce11ffbe22259a6db036d5f37140d86bfed77",
+    "occurrences": 8,
+    "entries": 8
+  },
+  "crates/sunrise-client/src/ha_launcher/display.rs": {
+    "before": "e274fab099ca394b304c7329d08151478650c5bd7b2d39bdd754c6d0e1ddc4a7",
+    "after": "7b8e54601af38e631116f158a2b5f509476712c19175a4879856d80de83d5948",
+    "occurrences": 3,
+    "entries": 3
+  },
+  "crates/sunrise-client/src/ha_launcher/mod.rs": {
+    "before": "4cebc31a3f800814eca9dea57cec96f71cb5fc8adc69d51b1eeb553b04a508fe",
+    "after": "1839bee8178c887cc042cb77f955866124fb4cd348dfd5c63e60b4e412ba2c9b",
+    "occurrences": 14,
+    "entries": 14
+  },
+  "crates/sunrise-client/src/android_control_theme.rs": {
+    "before": "9d1fb8abb6582b1a3fd87b6b17d860687cc65c898f69b8ea406ba4d49789c98e",
+    "after": "4f51f1600442e85eb53755875ad4d6abe8f71cdeb9346386feb72019ec6204a6",
+    "entries": 10
+  },
+  "crates/sunrise-client-render/src/settings.rs": {
+    "before": "bbfa3c1e01e00eb0747029c1bd9ab385e6ba54f2d20cc663cb867f8a887709db",
+    "after": "bb85300eb95c40ac77a2f367fdb0189cb7cf6751ff268a24e7fcff07c4d66875",
+    "entries": 1
+  },
+  "crates/sunrise-level/src/options_file.rs": {
+    "before": "695003a054b14dd82d7cc9f82d8cf04fc82b4a749a9f56047d431d7f574e2851",
+    "after": "f44226ada2815ea6818538eb44ef88cfe2e68b4a7e6bcc1f6edf3d5346d982ba",
+    "entries": 1
+  },
+  "packaging/android/build_apk.py": {
+    "before": "2764ad084cd44a3ebb640876a674e157a95dc3e6da50f0972beb5938ab4f6ba3",
+    "after": "04dc86464b059f222fbc3661788f79333109557507710d56be005e8299601759",
+    "entries": 3
+  },
+  "crates/starling-account/src/lib.rs": {
+    "before": "0a456c9ceb3176c302eec2ba0632962600bed7d588b611153e7b06da52a658da",
+    "after": "cfd5652bfe07b477b636aaad8c05fb3ed84a19c94cd79f2c312df20bc2332876",
+    "entries": 2
+  }
+}

@@ -6,6 +6,7 @@ import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from check_locale import ROOT, load, issues, placeholders
+import apply_launcher
 
 PIN = "e8f7d1528fd3384287110e52b62f770e0bae0df6"
 GAME = "crates/sunrise-client/assets/sunrise/lang"
@@ -71,6 +72,7 @@ def plan(source):
             else:
                 raise ValueError(f"{name}: replacement did not match exactly once: {old[:70]}")
         updates[path] = code
+    updates.update(apply_launcher.plan(source))
     return updates
 
 def main():
@@ -83,7 +85,10 @@ def main():
         if not args.check:
             for path, text in updates.items():
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(text, encoding="utf-8")
+                if isinstance(text, bytes):
+                    path.write_bytes(text)
+                else:
+                    path.write_text(text, encoding="utf-8")
         print(f"OK: {len(updates)} files {'validated' if args.check else 'applied'}")
     except (OSError, ValueError, ET.ParseError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

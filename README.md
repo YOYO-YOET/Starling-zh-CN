@@ -2,6 +2,14 @@
 
 **这是独立的非官方 Android 简体中文本地化项目，基于 [Starling](https://github.com/starling-client/starling) 和 [Sunrise](https://github.com/sunrise-org/sunrise)。** 不冒充上游，不包含 Minecraft 游戏文件，不改变登录验证、游戏逻辑或服务协议。
 
+## 重新汉化：Android 启动器中文测试版
+
+本次不使用旧 APK。直接从 v0.9.3 源码修改 Android 启动器，翻译了 728 个硬编码 Rust 文本条目（实际替换 788 处），包含启动首页、视频/性能设置、模组与光影浏览、文件管理、账号及皮肤/披风页面。同时增加 910 字符的 CJK 字体子集与字形回退，解决原 Geist 字体无法显示中文的问题。新 Android 游戏实例默认简体中文，现有实例语言选择仍保留。
+
+安装测试版与原版使用不同应用 ID（`com.yoyo.yoet.starlingzhcn.preview`）和 `StarlingZhCN` 共享目录，避免覆盖原安装数据。Microsoft 登录不会复用上游客户端 ID；测试版需自行注册且获得授权的 ID，或使用上游提供的其他正常账号模式。
+
+[测试构建记录](https://github.com/YOYO-YOET/Starling-zh-CN/actions)：构建成功后可在对应 Run 的 Artifacts 下载新的 ARM64 测试 APK 与 SHA-256 校验值。未构建或未真机验证前不称为正式发行版。
+
 ## 汉化范围
 
 本次以 Starling 稳定版 [v0.9.3](https://github.com/starling-client/starling/releases/tag/v0.9.3)（源码提交 `e8f7d1528fd3384287110e52b62f770e0bae0df6`）为基准，对原版已有的游戏译文进行增补和术语校正，独立翻译 Starling Android 专用界面的 334 项文本，并补充 Android 原生字符串资源及部分硬编码提示的本地化。
@@ -10,6 +18,7 @@
 |---|---:|---|
 | Starling 游戏本体 | 578 / 578 | 图形、性能、资源包、模组等 |
 | Starling Android 专用 | 334 / 334 | 账号、皮肤、披风、GPU 驱动、触控、性能校准、诊断等 |
+| 启动器 Rust 文案 | 728 项 / 788 处 | 直接修改实际 UI，不是桌面启动器语言包 |
 | Android 原生资源 | 42 / 42 | 启动、诊断、权限、迁移、构建服务器警告 |
 | Sunrise 桌面启动器（历史基准） | 2806 / 2806 | 保留旧版独立资料，不属于 Android APK |
 
@@ -28,11 +37,14 @@ python3 tools/apply_locales.py ../starling --check
 python3 tools/apply_locales.py ../starling
 ```
 
-应用后按[上游源码构建说明](https://github.com/starling-client/starling/blob/e8f7d1528fd3384287110e52b62f770e0bae0df6/packaging/android/build_apk.py)自行构建，游戏中选择简体中文；Android 原生提示跟随系统语言。当前仓库允许从 Actions 手动执行 Android 编译检查，不会自动发布新 APK。
+应用后按[上游源码构建说明](https://github.com/starling-client/starling/blob/e8f7d1528fd3384287110e52b62f770e0bae0df6/packaging/android/build_apk.py)自行构建，游戏中选择简体中文；Android 原生提示跟随系统语言。当前仓库通过 Actions 自动进行独立 Android 测试构建，不会自动创建公共 Release。
 
 - `locales/game/`：Sunrise 游戏语言资源。
 - `locales/android/`：**Starling Android 真正使用的语言资源**和原生 XML。
 - `patches/android-java.json`：针对固定上游版本的可审阅 Java 修改。
+- `patches/launcher-rust-zh-cn.json`：启动器 Rust 原文 → 简体中文映射。
+- `patches/rust-font-and-defaults.json` 与 `patches/rust-fingerprints.json`：字体、默认语言、测试包标识与源码指纹。
+- `fonts/`：用于启动器的 Noto Sans CJK SC 派生字体子集，OFL 1.1。
 - `locales/launcher/`：独立的 Sunrise 桌面启动器历史翻译。
 - `tools/`：校验与应用脚本。
 - [汉化状态及限制](docs/TRANSLATION_STATUS.md)
