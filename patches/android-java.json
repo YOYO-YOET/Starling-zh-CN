@@ -1,0 +1,98 @@
+{
+  "LauncherActivity.java": [
+    [
+      ".setMessage(\"Handing the file to Starling...\")",
+      ".setMessage(R.string.locale_handoff)"
+    ],
+    [
+      "? message : \"Starting Starling again…\",",
+      "? message : getString(R.string.locale_restarting),"
+    ],
+    [
+      "text(\"RUST EDITION  •  ANDROID LAUNCHER\",",
+      "text(getContext().getString(R.string.locale_restart_subtitle),"
+    ]
+  ],
+  "StarlingActivity.java": [
+    [
+      "said.append(modNames(mods)).append(mods.size() == 1 ? \" wants \" : \" want \")\n                    .append(known[2]).append('.');",
+      "said.append(getString(R.string.locale_microphone, modNames(mods)));"
+    ],
+    [
+      ".setTitle(\"A native mod needs a permission\")",
+      ".setTitle(R.string.locale_permission_title)"
+    ],
+    [
+      ".setMessage(said + \"\\n\\nAndroid asks you next. You can change it later in the \"\n                        + \"app's settings.\")",
+      ".setMessage(said + \"\\n\\n\" + getString(R.string.locale_permission_message))"
+    ],
+    [
+      ".setPositiveButton(\"Continue\",",
+      ".setPositiveButton(R.string.locale_continue,"
+    ],
+    [
+      ".setNegativeButton(\"Not now\",",
+      ".setNegativeButton(R.string.locale_not_now,"
+    ],
+    [
+      "String warning = \"WE TAKE NO RESPONSIBILITY FOR OTHER BUILD SERVERS\";",
+      "String warning = getString(R.string.locale_server_warning);"
+    ],
+    [
+      "message.append(\"\\n\\nThe game another server sends back runs inside Starling with full \"\n                + \"access, including your worlds and your signed-in account. Only use a server you \"\n                + \"run yourself or fully trust. Your native mods are the only files sent to it.\");",
+      "message.append(\"\\n\\n\").append(getString(R.string.locale_server_body));"
+    ],
+    [
+      ".setTitle(\"Build server\")",
+      ".setTitle(R.string.locale_server_title)"
+    ],
+    [
+      ".setPositiveButton(\"Use this server\",",
+      ".setPositiveButton(R.string.locale_server_use,"
+    ],
+    [
+      "\"That is not an https:// address. Nothing changed.\",",
+      "R.string.locale_server_invalid,"
+    ],
+    [
+      ".setNeutralButton(\"Use Starling's\",",
+      ".setNeutralButton(R.string.locale_server_default,"
+    ],
+    [
+      ".setNegativeButton(\"Cancel\", null)",
+      ".setNegativeButton(R.string.locale_cancel, null)"
+    ]
+  ],
+  "SunriseImport.java": [
+    [
+      "\"Bringing your worlds over from Horizon Android\", true",
+      "activity.getString(R.string.locale_import_work), true"
+    ],
+    [
+      "return \"That is not Horizon Android's folder: pick Sunrise in the list of places\";",
+      "return activity.getString(R.string.locale_import_wrong_folder);"
+    ],
+    [
+      "return \"Could not read Horizon Android's files: close Horizon Android, then try again\";",
+      "return activity.getString(R.string.locale_import_failed);"
+    ],
+    [
+      "? \"Horizon Android has no worlds or resource packs there\" : null",
+      "? activity.getString(R.string.locale_import_empty) : null"
+    ]
+  ],
+  "WorkService.java": [
+    [
+      "private static String line() {",
+      "private String line() {"
+    ],
+    [
+      "String last = \"Starling is working\";",
+      "String last = getString(R.string.locale_working);"
+    ],
+    [
+      "CHANNEL, \"Starling at work\",",
+      "CHANNEL, getString(R.string.locale_work_channel),"
+    ]
+  ]
+}

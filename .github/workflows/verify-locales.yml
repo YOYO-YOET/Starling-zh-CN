@@ -1,0 +1,28 @@
+name: Verify zh-CN localization
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "locales/**"
+      - "patches/**"
+      - "tools/**"
+      - ".github/workflows/verify-locales.yml"
+  pull_request:
+    paths:
+      - "locales/**"
+      - "patches/**"
+      - "tools/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/check_locale.py

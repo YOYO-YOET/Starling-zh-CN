@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="locale_handoff">Handing the file to Starling...</string>
+    <string name="locale_restarting">Starting Starling again…</string>
+    <string name="locale_restart_subtitle">RUST EDITION  •  ANDROID LAUNCHER</string>
+    <string name="locale_permission_title">A native mod needs a permission</string>
+    <string name="locale_microphone">%1$s requests microphone access.</string>
+    <string name="locale_permission_message">Android will prompt you next. You can change this later in the app settings.</string>
+    <string name="locale_continue">Continue</string>
+    <string name="locale_not_now">Not now</string>
+    <string name="locale_server_warning">WE TAKE NO RESPONSIBILITY FOR OTHER BUILD SERVERS</string>
+    <string name="locale_server_body">The game another server sends back runs inside Starling with full access, including your worlds and your signed-in account. Only use a server you run yourself or fully trust. Your native mods are the only files sent to it.</string>
+    <string name="locale_server_title">Build server</string>
+    <string name="locale_server_use">Use this server</string>
+    <string name="locale_server_invalid">That is not an https:// address. Nothing changed.</string>
+    <string name="locale_server_default">Use Starling server</string>
+    <string name="locale_cancel">Cancel</string>
+    <string name="locale_import_work">Bringing your worlds over from Horizon Android</string>
+    <string name="locale_import_wrong_folder">That is not the Horizon Android folder: pick Sunrise in the list of places</string>
+    <string name="locale_import_failed">Could not read Horizon Android files: close Horizon Android, then try again</string>
+    <string name="locale_import_empty">Horizon Android has no worlds or resource packs there</string>
+    <string name="locale_working">Starling is working</string>
+    <string name="locale_work_channel">Starling at work</string>
+</resources>

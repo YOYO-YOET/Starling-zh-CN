@@ -1,55 +1,65 @@
 #!/usr/bin/env python3
-"""Validate Starling zh-CN locale files against the upstream English references."""
+"""Check locale keys, duplicate JSON keys, string types and placeholders."""
 import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SETS = [
-    ("游戏本体", ROOT / "locales/game/zh_cn.json", ROOT / "locales/game/en_us.json"),
-    ("启动器", ROOT / "locales/launcher/zh.json", ROOT / "locales/launcher/en.json"),
-]
-BRACE = re.compile(r"\{[A-Za-z_][A-Za-z0-9_]*\}")
-PRINTF = re.compile(r"%(?:\d+\$)?[a-zA-Z]")
-
-
-def placeholders(value):
-    return sorted(BRACE.findall(value) + PRINTF.findall(value))
-
+SETS = (
+    ("游戏本体", "game/en_us.json", "game/zh_cn.json"),
+    ("Android 专用", "android/en_us.json", "android/zh_cn.json"),
+    ("桌面启动器（历史基准）", "launcher/en.json", "launcher/zh.json"),
+)
+TOKEN = re.compile(r"%%|%(?:\d+\$)?[a-zA-Z]|\{[A-Za-z_][A-Za-z0-9_]*\}")
+def unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key: {key}")
+        result[key] = value
+    return result
 
 def load(path):
-    with path.open("r", encoding="utf-8") as f:
-        return json.load(f)
+    with Path(path).open(encoding="utf-8") as f:
+        data = json.load(f, object_pairs_hook=unique_pairs)
+    if not isinstance(data, dict) or not all(isinstance(v, str) for v in data.values()):
+        raise ValueError(f"expected a flat string map: {path}")
+    return data
 
+def placeholders(value):
+    # Unnumbered printf arguments depend on order. Numbered printf and named
+    # braces can be moved in the sentence, so compare them as multisets.
+    tokens = TOKEN.findall(value)
+    positional = [t for t in tokens if t.startswith("%") and t != "%%" and "$" not in t]
+    named = sorted(t for t in tokens if t not in positional)
+    return positional, named
+
+def issues(en, zh):
+    return {
+        "缺失键": sorted(en.keys() - zh.keys()),
+        "多余键": sorted(zh.keys() - en.keys()),
+        "空译文": [k for k in en.keys() & zh.keys() if en[k].strip() and not zh[k].strip()],
+        "占位符不一致": [k for k in en.keys() & zh.keys() if placeholders(en[k]) != placeholders(zh[k])],
+    }
 
 def main():
     failed = False
-    for label, zh_path, en_path in SETS:
+    for label, en_file, zh_file in SETS:
         try:
-            zh, en = load(zh_path), load(en_path)
-        except (OSError, json.JSONDecodeError) as exc:
-            print(f"[错误] {label}: {exc}")
+            en, zh = (load(ROOT / "locales" / p) for p in (en_file, zh_file))
+            result = issues(en, zh)
+        except (OSError, ValueError) as exc:
+            print(f"[错误] {label}: {exc}", file=sys.stderr)
             failed = True
             continue
-        missing = sorted(set(en) - set(zh))
-        extra = sorted(set(zh) - set(en))
-        mismatch = [
-            key for key in set(zh) & set(en)
-            if isinstance(zh[key], str) and isinstance(en[key], str)
-            and placeholders(zh[key]) != placeholders(en[key])
-        ]
-        print(f"\n[{label}] 中文 {len(zh)} / 英文 {len(en)}")
-        print(f"缺失键：{len(missing)}；多余键：{len(extra)}；占位符不一致：{len(mismatch)}")
-        for title, keys in (("缺失", missing), ("多余", extra), ("占位符不一致", mismatch)):
-            for key in keys[:30]:
-                print(f"  {title}: {key}")
-            if len(keys) > 30:
-                print(f"  ……另有 {len(keys) - 30} 项")
-        if missing or extra or mismatch:
-            failed = True
-    return 1 if failed else 0
-
+        print(f"{label}: {len(zh)}/{len(en)}")
+        for name, keys in result.items():
+            print(f"  {name}: {len(keys)}")
+            if keys:
+                failed = True
+                print("  ", keys[:30])
+    return int(failed)
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">诊断</string>
+    <string name="diagnostics_intro">即使游戏无法启动，也可以查看日志和导出报告。</string>
+    <string name="diagnostics_recovery_intro">Starling 上次未能完成启动。请重试，或导出诊断报告供反馈。</string>
+    <string name="diagnostics_view_log">查看最新日志</string>
+    <string name="diagnostics_export">导出诊断 ZIP</string>
+    <string name="diagnostics_share">分享最新 ZIP</string>
+    <string name="diagnostics_reset_gpu_driver">重置 GPU 驱动</string>
+    <string name="diagnostics_gpu_driver_reset">自定义 GPU 驱动已关闭：下次启动将使用系统驱动。</string>
+    <string name="diagnostics_gpu_driver_system">已在使用系统 GPU 驱动。</string>
+    <string name="diagnostics_start">尝试启动游戏</string>
+    <string name="diagnostics_working">正在准备报告…</string>
+    <string name="diagnostics_exported">报告已导出。请在分享前检查其内容。</string>
+    <string name="diagnostics_failed">诊断操作失败：%1$s</string>
+    <string name="diagnostics_no_report">请先导出报告。</string>
+    <string name="diagnostics_close">关闭</string>
+    <string name="diagnostics_api">下次启动使用的图形 API</string>
+    <string name="diagnostics_api_auto">自动</string>
+    <string name="diagnostics_api_vulkan">Vulkan</string>
+    <string name="diagnostics_api_opengl">OpenGL ES</string>
+    <string name="diagnostics_api_set">下次启动 Starling 时使用 %1$s。如果仍然失败，请尝试其他图形 API。</string>
+    <string name="open_folder_failed">没有文件管理器能打开该文件夹。请打开“文件”应用，并在菜单中选择 Starling。</string>
+    <string name="locale_handoff">正在将文件交给 Starling…</string>
+    <string name="locale_restarting">正在重新启动 Starling…</string>
+    <string name="locale_restart_subtitle">Rust 版 · Android 启动器</string>
+    <string name="locale_permission_title">原生模组需要权限</string>
+    <string name="locale_microphone">%1$s 请求访问麦克风。</string>
+    <string name="locale_permission_message">接下来 Android 将请求权限。你可以稍后在应用设置中更改此权限。</string>
+    <string name="locale_continue">继续</string>
+    <string name="locale_not_now">暂不</string>
+    <string name="locale_server_warning">我们不对其他构建服务器承担责任</string>
+    <string name="locale_server_body">其他服务器返回的游戏将以 Starling 的全部权限运行，包括访问你的世界与已登录账号。请仅使用自己搭建或完全信任的服务器。只会将你的原生模组文件发送给该服务器。</string>
+    <string name="locale_server_title">构建服务器</string>
+    <string name="locale_server_use">使用此服务器</string>
+    <string name="locale_server_invalid">不是有效的 https:// 地址，未更改设置。</string>
+    <string name="locale_server_default">使用 Starling 服务器</string>
+    <string name="locale_cancel">取消</string>
+    <string name="locale_import_work">正在从 Horizon Android 迁移世界</string>
+    <string name="locale_import_wrong_folder">所选并非 Horizon Android 的文件夹，请在位置列表中选择 Sunrise。</string>
+    <string name="locale_import_failed">无法读取 Horizon Android 文件。请关闭 Horizon Android 后重试。</string>
+    <string name="locale_import_empty">该位置没有 Horizon Android 的世界或资源包。</string>
+    <string name="locale_working">Starling 正在处理任务</string>
+    <string name="locale_work_channel">Starling 后台任务</string>
+</resources>

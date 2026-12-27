@@ -1,53 +1,50 @@
 # Starling 简体中文汉化
 
-Starling 是面向 Android 的 Minecraft: Java Edition 客户端。本仓库独立维护 Starling / Sunrise 启动器与游戏内文本的简体中文本地化。
+**这是独立的非官方 Android 简体中文本地化项目，基于 [Starling](https://github.com/starling-client/starling) 和 [Sunrise](https://github.com/sunrise-org/sunrise)。** 不冒充上游，不包含 Minecraft 游戏文件，不改变登录验证、游戏逻辑或服务协议。
 
-## 上游项目
+## 汉化范围
 
-- Starling：<https://github.com/starling-client/starling>
-- Sunrise Launcher：<https://github.com/sunrise-org/sunrise-launcher>
+本次以 Starling 稳定版 [v0.9.3](https://github.com/starling-client/starling/releases/tag/v0.9.3)（源码提交 `e8f7d1528fd3384287110e52b62f770e0bae0df6`）为基准，对原版已有的游戏译文进行增补和术语校正，独立翻译 Starling Android 专用界面的 334 项文本，并补充 Android 原生字符串资源及部分硬编码提示的本地化。
 
-本仓库保存中文语言资源、英文基准文件、校验工具和汉化维护记录，不重新分发上游 APK，也不包含 Minecraft 游戏文件。
+| 组件 | 中文 / 英文条目 | 说明 |
+|---|---:|---|
+| Starling 游戏本体 | 578 / 578 | 图形、性能、资源包、模组等 |
+| Starling Android 专用 | 334 / 334 | 账号、皮肤、披风、GPU 驱动、触控、性能校准、诊断等 |
+| Android 原生资源 | 42 / 42 | 启动、诊断、权限、迁移、构建服务器警告 |
+| Sunrise 桌面启动器（历史基准） | 2806 / 2806 | 保留旧版独立资料，不属于 Android APK |
 
-## 当前状态
+覆盖率仅指上述语言资源和明确纳入的原生提示。其他硬编码字符串以及来自 Minecraft 原版资源的文字未纳入统计。新增和改写内容为 AI 翻译，未标作真人校对；还需 Android 真机检查字体、文本截断与实际语境。
 
-- 游戏本体：575 / 575 个语言键，缺失 0。
-- 启动器：2806 / 2806 个语言键，缺失 0。
-- JSON 结构检查：通过。
-- 格式占位符检查：通过，未发现不匹配。
+## 源码与使用
 
-完整覆盖不等于所有译文都已由人工审校。新补齐的内容经过机器辅助翻译，仍建议熟悉游戏术语的中文使用者进行实际界面复核。
-
-## 目录
-
-- `locales/game/zh_cn.json`：游戏内简体中文语言文件。
-- `locales/game/en_us.json`：对应英文基准。
-- `locales/launcher/zh.json`：启动器简体中文语言文件。
-- `locales/launcher/en.json`：对应英文基准。
-- `tools/check_locale.py`：检查 JSON、翻译键覆盖率及格式占位符。
-- `docs/TRANSLATION_STATUS.md`：上游版本、覆盖情况与维护说明。
-
-## 使用
-
-将对应 JSON 文件放回上游项目的原语言文件位置：
-
-- 游戏：`crates/sunrise-client/assets/sunrise/lang/zh_cn.json`
-- 启动器：`lang/zh.json`
-
-请先备份原文件。若上游更新了语言键，应先合并新键，再运行校验脚本。
-
-## 校验
-
-需要 Python 3：
+此仓库采用**完整汉化源码覆盖层**方式维护：保留英文基准、中文语言文件、可审阅的 Java 定点修改、自动校验脚本和固定上游提交。无须 APK 反编译，也不把上游庞大的源码重复上传。
 
 ```bash
+git clone https://github.com/YOYO-YOET/Starling-zh-CN.git
+git clone --branch v0.9.3 --depth 1 https://github.com/starling-client/starling.git
+cd Starling-zh-CN
 python3 tools/check_locale.py
+python3 tools/apply_locales.py ../starling --check
+python3 tools/apply_locales.py ../starling
 ```
 
-脚本会报告缺失键、多余键、占位符不一致和 JSON 解析错误。提交前还应检查界面显示、术语一致性、按钮长度和上下文。
+应用后按[上游源码构建说明](https://github.com/starling-client/starling/blob/e8f7d1528fd3384287110e52b62f770e0bae0df6/packaging/android/build_apk.py)自行构建，游戏中选择简体中文；Android 原生提示跟随系统语言。当前仓库允许从 Actions 手动执行 Android 编译检查，不会自动发布新 APK。
 
-## 许可与声明
+- `locales/game/`：Sunrise 游戏语言资源。
+- `locales/android/`：**Starling Android 真正使用的语言资源**和原生 XML。
+- `patches/android-java.json`：针对固定上游版本的可审阅 Java 修改。
+- `locales/launcher/`：独立的 Sunrise 桌面启动器历史翻译。
+- `tools/`：校验与应用脚本。
+- [汉化状态及限制](docs/TRANSLATION_STATUS.md)
 
-Starling、Sunrise Launcher 及其相关代码和资源的版权、商标与许可仍归各自权利人所有。本仓库是非官方社区汉化项目，与 Mojang、Microsoft 或上游开发团队没有隶属关系。使用和再分发上游文件时，请遵守各上游仓库的许可证及附加条款。
+## 许可与署名
 
-汉化文本为独立维护内容。机器辅助生成的译文应经过人工校对后再标记为已审校。
+本项目的汉化改动遵循其对应上游源文件的原有许可，不移除作者署名。Starling/Sunrise 的许可为混合许可，包含 PolyForm Shield 1.0.0 与 Sunrise Additional Terms 1.0，历史 Horizon 部分仍为 MIT；不是无条件的 OSI 开源许可。
+
+- [Starling/Sunrise 许可](LICENSE) · [Horizon MIT](licenses/MIT-Horizon.txt) · [第三方声明](licenses/THIRD_PARTY_NOTICES.md)
+- [Sunrise 桌面启动器许可](licenses/Sunrise-Launcher-LICENSE)
+- [上游分支政策](https://github.com/starling-client/starling/blob/e8f7d1528fd3384287110e52b62f770e0bae0df6/docs/forking.md)
+
+公开发布可安装构建需要遵守上游关于完整源码、免费分发、独立身份、签名及服务的条款；未取得授权不得复用上游专用登录、更新、遥测或签名服务。旧版预览 APK 不包含本次 Android 专用翻译，不能代表本次成果。
+
+Starling、Sunrise、Minecraft 等名称和商标属于各自权利人。本项目与 Mojang、Microsoft 或上述开发团队无隶属关系。
